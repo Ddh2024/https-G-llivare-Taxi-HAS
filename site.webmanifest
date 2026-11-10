@@ -1,9 +1,15 @@
 {
   "name": "Aurora Taxi Kiruna",
   "short_name": "Aurora Taxi",
-  "start_url": "/",
+  "description": "Book a taxi in Kiruna & Swedish Lapland, 24/7.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#070b16",
-  "theme_color": "#070b16",
-  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "background_color": "#060a15",
+  "theme_color": "#060a15",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }],
+  "shortcuts": [
+    { "name": "Book a taxi", "url": "./#booking" },
+    { "name": "Call +46 73 672 65 63", "url": "tel:+46736726563" }
+  ]
 }
