@@ -1,7 +1,9 @@
 (() => {
   "use strict";
 
-  const CFG = window.AURORA_CONFIG;
+  const BASE = window.AURORA_CONFIG;
+  // Copy, because the dashboard (api/public.php) can override prices and contact details at runtime.
+  const CFG = { ...BASE, fixedFares: { ...BASE.fixedFares } };
   const PLACES = window.AURORA_PLACES;
   const AREAS = window.AURORA_AREAS;
   const ROUTES = window.AURORA_ROUTES;
@@ -12,6 +14,14 @@
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const byId = Object.fromEntries(PLACES.map((p) => [p.id, p]));
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Dashboard API (only present when the site runs on PHP hosting; a static host simply has none).
+  const API = new URL("../api/", $('script[src*="main.js"]').src);
+  let LIVE = null;        // settings from api/public.php
+  let TARIFF = null;      // { start, perKm, minimum } or null
+  let coupon = null;      // applied coupon { code, type, value, minFare }
+  let quote = null;       // current price { amount, fixed } or null
+  const OV = { en: {}, sv: {}, de: {} }; // text edited in the dashboard
 
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -27,7 +37,12 @@
   $$("[data-i18n-ph]").forEach((el) => { EN[el.dataset.i18nPh] = el.placeholder; });
 
   let lang = "en";
-  const t = (key) => (lang !== "en" && I18N[lang]?.[key]) || EN[key] || key;
+  const t = (key) => {
+    const s = OV[lang][key] || (lang !== "en" && I18N[lang]?.[key]) || OV.en[key] || EN[key] || key;
+    const out = s.includes("{days}") ? s.replaceAll("{days}", String((LIVE && LIVE.retentionDays) || 90)) : s;
+    return CFG.phoneDisplay !== BASE.phoneDisplay ? out.replaceAll(BASE.phoneDisplay, CFG.phoneDisplay) : out;
+  };
+  const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? "");
 
   function applyLang(next) {
     lang = ["sv", "de"].includes(next) ? next : "en";
@@ -35,6 +50,7 @@
     $$("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
     $$("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
     $$("[data-lang-block]").forEach((el) => { el.hidden = el.dataset.langBlock !== lang; });
+    renderBanner();
     $("#lang").value = lang;
     store.set("lang", lang);
     renderRoutes();
@@ -92,6 +108,29 @@
   }
 
   const fareFor = (a, b) => CFG.fixedFares[`${a.id}>${b.id}`] ?? CFG.fixedFares[`${b.id}>${a.id}`] ?? null;
+
+  // Fixed price if set, otherwise the dashboard tariff estimate (rounded to 10 kr), otherwise null.
+  function priceFor(a, b, km) {
+    const fixed = fareFor(a, b);
+    if (fixed) return { amount: fixed, fixed: true };
+    if (TARIFF && km) {
+      const raw = TARIFF.start + TARIFF.perKm * km;
+      return { amount: Math.max(TARIFF.minimum, Math.round(raw / 10) * 10), fixed: false };
+    }
+    return null;
+  }
+
+  const couponFits = (amount) => coupon && !(coupon.minFare && amount != null && amount < coupon.minFare);
+  const couponOff = (c) => (c.type === "percent" ? `${c.value} %` : `${c.value} kr`);
+  const discounted = (amount) =>
+    coupon.type === "percent" ? Math.round(amount * (1 - coupon.value / 100)) : Math.max(0, Math.round(amount - coupon.value));
+
+  function priceText() {
+    if (!quote) return t("js.onRequest");
+    let s = quote.fixed ? `${t("js.fixed")} ${quote.amount} kr` : `${t("js.approx")} ${quote.amount} kr`;
+    if (couponFits(quote.amount)) s += ` → ${discounted(quote.amount)} kr ${t("js.with")} ${coupon.code}`;
+    return s;
+  }
 
   function formatDuration(min) {
     if (min < 60) return `${min} ${t("js.min")}`;
@@ -171,13 +210,14 @@
     const a = findPlace(fromEl.value), b = findPlace(toEl.value);
     MAP.renderRoute($("#routeMap"), { from: a, to: b, areas: AREAS });
     if (!a || !b || a.id === b.id) {
+      quote = null;
       out.textContent = t("bk.mapHint");
       out.classList.remove("is-set");
       return;
     }
     const e = estimate(a, b);
-    const fare = fareFor(a, b);
-    out.textContent = `${t("js.approx")} ${e.km} km · ${formatDuration(e.min)} · ${fare ? `${t("js.fixed")} ${fare} kr` : t("js.onRequest")}`;
+    quote = priceFor(a, b, e.km);
+    out.textContent = `${t("js.approx")} ${e.km} km · ${formatDuration(e.min)} · ${priceText()}`;
     out.classList.add("is-set");
   }
   fromEl.addEventListener("input", updateEstimate);
@@ -235,6 +275,9 @@
       note: clean(f.note.value, 400),
       name: clean(f.name.value, 60),
       phone: clean(f.phone.value, 20),
+      coupon: coupon ? coupon.code : "",
+      price: quote ? priceText() : "",
+      amount: quote ? quote.amount : null,
     };
     const est = $("#estimate");
     if (est.classList.contains("is-set")) data.estimate = est.textContent;
@@ -249,6 +292,7 @@
     ];
     if (d.ref) rows.push([t("js.msg.ref"), d.ref]);
     if (d.extras.length) rows.push([t("js.msg.extras"), d.extras.map((x) => t(`js.extra.${x}`)).join(", ")]);
+    if (d.coupon) rows.push([t("js.msg.coupon"), `${d.coupon} (−${couponOff(coupon)})`]);
     if (d.estimate) rows.push(["≈", d.estimate]);
     const dlEl = $("#summary");
     dlEl.textContent = "";
@@ -293,6 +337,7 @@
     if (d.ref) lines.push(`${t("js.msg.ref")}: ${d.ref}`);
     if (d.extras.length) lines.push(`${t("js.msg.extras")}: ${d.extras.map((x) => t(`js.extra.${x}`)).join(", ")}`);
     if (d.note) lines.push(`${t("js.msg.note")}: ${d.note}`);
+    if (d.coupon) lines.push(`${t("js.msg.coupon")}: ${d.coupon} (−${couponOff(coupon)})`);
     lines.push(`${t("js.msg.name")}: ${d.name}`, `${t("js.msg.phone")}: ${d.phone}`);
     if (d.estimate) lines.push(`(${d.estimate})`);
     return lines.join("\n");
@@ -311,7 +356,9 @@
 
     const msg = buildMessage(collect());
     lastSend = Date.now();
-    if (ev.submitter && ev.submitter.value === "email") {
+    const channel = ev.submitter && ev.submitter.value === "email" ? "email" : "whatsapp";
+    sendToDashboard(channel);
+    if (channel === "email") {
       const d = collect();
       const subject = `${t("js.msg.title")}: ${d.from} → ${d.to}`;
       window.location.href = `mailto:${CFG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
@@ -321,6 +368,130 @@
       toast(t("js.toast"));
     }
   });
+
+  // ---------- coupon ----------
+  const couponEl = $("#coupon"), couponMsg = $("#couponMsg");
+  function couponNote(text, ok) {
+    couponMsg.textContent = text;
+    couponMsg.classList.toggle("is-ok", ok === true);
+    couponMsg.classList.toggle("is-bad", ok === false);
+  }
+  async function applyCouponCode() {
+    const code = clean(couponEl.value, 32).toUpperCase();
+    coupon = null;
+    if (!code) { couponNote("", null); updateEstimate(); return; }
+    const btn = $("#applyCoupon");
+    btn.disabled = true;
+    try {
+      const res = await fetch(new URL("coupon.php", API), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code, price: quote ? quote.amount : null }),
+      });
+      const j = await res.json();
+      if (j.ok) {
+        coupon = j.coupon;
+        couponNote(fill(t("js.coupon.ok"), { code: coupon.code, off: couponOff(coupon) }), true);
+      } else {
+        const why = ["invalid", "expired", "used", "minimum"].includes(j.error) ? j.error : "error";
+        couponNote(fill(t(`js.coupon.${why}`), { min: Number(j.min) || "" }), false);
+      }
+    } catch {
+      couponNote(t("js.coupon.error"), false);
+    } finally {
+      btn.disabled = false;
+      if (coupon && quote && !couponFits(quote.amount)) {
+        couponNote(fill(t("js.coupon.minimum"), { min: coupon.minFare }), false);
+        coupon = null;
+      }
+      updateEstimate();
+      if (step === 3) renderSummary();
+    }
+  }
+  if (couponEl) {
+    $("#applyCoupon").addEventListener("click", applyCouponCode);
+    couponEl.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); applyCouponCode(); } });
+    couponEl.addEventListener("input", () => {
+      if (coupon && clean(couponEl.value, 32).toUpperCase() !== coupon.code) {
+        coupon = null; couponNote("", null); updateEstimate(); if (step === 3) renderSummary();
+      }
+    });
+  }
+
+  // Sends a copy of the request to the dashboard (when available). Never blocks WhatsApp/e-mail.
+  function sendToDashboard(channel) {
+    if (!LIVE) return;
+    const d = collect();
+    const body = JSON.stringify({ ...d, channel, lang, website: form.elements.website.value });
+    try {
+      fetch(new URL("booking.php", API), { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
+    } catch { /* ignore */ }
+  }
+
+  // ---------- dashboard settings ----------
+  function renderBanner() {
+    const el = $("#banner");
+    const b = LIVE && LIVE.banner;
+    if (!el) return;
+    const text = b ? (b[lang] || b.en || "") : "";
+    el.textContent = text;
+    el.className = `banner banner--${b && b.style === "warn" ? "warn" : "info"}`;
+    el.hidden = !text;
+    sizeBanner();
+  }
+  function sizeBanner() {
+    const el = $("#banner");
+    const on = !!el && !el.hidden;
+    document.body.classList.toggle("has-banner", on);
+    document.documentElement.style.setProperty("--banner-h", on ? `${el.offsetHeight}px` : "0px");
+  }
+  window.addEventListener("resize", sizeBanner, { passive: true });
+
+  // Swaps the original phone, e-mail and WhatsApp details for the ones saved in the dashboard.
+  function applyBusiness(b) {
+    if (!b || typeof b !== "object") return;
+    const str = (v, max) => (typeof v === "string" ? v.slice(0, max) : "");
+    const next = {
+      name: str(b.name, 80) || BASE.name,
+      phoneDisplay: str(b.phoneDisplay, 30) || BASE.phoneDisplay,
+      phoneE164: /^\+\d{6,16}$/.test(b.phoneE164) ? b.phoneE164 : BASE.phoneE164,
+      whatsapp: /^\d{6,16}$/.test(b.whatsapp) ? b.whatsapp : BASE.whatsapp,
+      email: /^[^\s@<>]+@[^\s@<>]+$/.test(b.email) ? b.email : BASE.email,
+      address: str(b.address, 160) || BASE.address,
+    };
+    Object.assign(CFG, next);
+    $$('a[href^="tel:"]').forEach((a) => { a.href = `tel:${next.phoneE164}`; });
+    $$('a[href*="wa.me/"]').forEach((a) => { a.href = a.href.replace(/wa\.me\/\d+/, `wa.me/${next.whatsapp}`); });
+    $$('a[href^="mailto:"]').forEach((a) => { a.href = a.href.replace(/^mailto:[^?]*/, `mailto:${next.email}`); });
+    const swaps = [[BASE.phoneDisplay, next.phoneDisplay], [BASE.email, next.email], [BASE.address, next.address]].filter(([o, n]) => o && o !== n);
+    if (!swaps.length) return;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      let v = n.nodeValue;
+      swaps.forEach(([o, nw]) => { v = v.replaceAll(o, nw); });
+      if (v !== n.nodeValue) n.nodeValue = v;
+    }
+  }
+
+  async function loadLive() {
+    if (!window.fetch) return;
+    try {
+      const res = await fetch(new URL("public.php", API), { headers: { Accept: "application/json" } });
+      if (!res.ok || !(res.headers.get("content-type") || "").includes("json")) return;
+      const j = await res.json();
+      if (!j || !j.ok) return;
+      LIVE = j;
+      applyBusiness(j.business);
+      // The dashboard is the source of truth for prices once it is in use.
+      CFG.fixedFares = j.fixedFares && typeof j.fixedFares === "object" ? j.fixedFares : {};
+      const tf = j.tariff;
+      TARIFF = tf && [tf.start, tf.perKm, tf.minimum].every(Number.isFinite) ? tf : null;
+      ["en", "sv", "de"].forEach((l) => { OV[l] = (j.texts && j.texts[l]) || {}; });
+      if ($("#couponRow")) $("#couponRow").hidden = !j.coupons;
+      if (j.saveBookings) $$('[data-i18n="bk.fine"]').forEach((el) => { el.dataset.i18n = "bk.fineSaved"; });
+      applyLang(lang);
+    } catch { /* no dashboard on this host */ }
+  }
 
   // ---------- popular routes ----------
   function renderRoutes() {
@@ -502,6 +673,7 @@
   initReveal();
   loadHeroVideo();
   loadKp();
+  loadLive();
 
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     window.addEventListener("load", () => {

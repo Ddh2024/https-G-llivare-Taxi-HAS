@@ -1,0 +1,782 @@
+{
+ "skip": {
+  "en": "Skip to booking",
+  "sv": "Hoppa till bokning",
+  "de": "Zur Buchung springen"
+ },
+ "nav.services": {
+  "en": "Services",
+  "sv": "Tjänster",
+  "de": "Leistungen"
+ },
+ "nav.places": {
+  "en": "Destinations",
+  "sv": "Resmål",
+  "de": "Ziele"
+ },
+ "nav.guides": {
+  "en": "Guides",
+  "sv": "Guider",
+  "de": "Ratgeber"
+ },
+ "nav.faq": {
+  "en": "FAQ",
+  "sv": "Frågor",
+  "de": "FAQ"
+ },
+ "nav.contact": {
+  "en": "Contact",
+  "sv": "Kontakt",
+  "de": "Kontakt"
+ },
+ "cta.book": {
+  "en": "Book your ride",
+  "sv": "Boka din resa",
+  "de": "Fahrt buchen"
+ },
+ "menu.close": {
+  "en": "Close",
+  "sv": "Stäng",
+  "de": "Schließen"
+ },
+ "hero.eyebrow": {
+  "en": "Open 24/7 · Kiruna & Swedish Lapland",
+  "sv": "Öppet dygnet runt · Kiruna & Svenska Lappland",
+  "de": "Rund um die Uhr · Kiruna & Schwedisch-Lappland"
+ },
+ "hero.t1": {
+  "en": "Your safe ride,",
+  "sv": "Din trygga resa,",
+  "de": "Ihre sichere Fahrt,"
+ },
+ "hero.t2": {
+  "en": "all year round.",
+  "sv": "året runt.",
+  "de": "das ganze Jahr."
+ },
+ "hero.lead": {
+  "en": "From Kiruna Airport to the ICEHOTEL, from the train to your cabin in Abisko — local drivers who know every road under the northern lights.",
+  "sv": "Från Kiruna flygplats till ICEHOTEL, från tåget till stugan i Abisko — lokala förare som kan varje väg under norrskenet.",
+  "de": "Vom Flughafen Kiruna zum ICEHOTEL, vom Zug zu Ihrer Hütte in Abisko — einheimische Fahrer, die jede Straße unter den Nordlichtern kennen."
+ },
+ "cta.callNow": {
+  "en": "Call now",
+  "sv": "Ring nu",
+  "de": "Jetzt anrufen"
+ },
+ "trust.reviews": {
+  "en": "32 Google reviews",
+  "sv": "32 Google-omdömen",
+  "de": "32 Google-Bewertungen"
+ },
+ "trust.always": {
+  "en": "day & night",
+  "sv": "dag & natt",
+  "de": "Tag & Nacht"
+ },
+ "trust.seats": {
+  "en": "passengers",
+  "sv": "passagerare",
+  "de": "Fahrgäste"
+ },
+ "bk.title": {
+  "en": "Book a taxi",
+  "sv": "Boka taxi",
+  "de": "Taxi buchen"
+ },
+ "bk.s1": {
+  "en": "Route",
+  "sv": "Resväg",
+  "de": "Strecke"
+ },
+ "bk.s2": {
+  "en": "Time",
+  "sv": "Tid",
+  "de": "Zeit"
+ },
+ "bk.s3": {
+  "en": "Contact",
+  "sv": "Kontakt",
+  "de": "Kontakt"
+ },
+ "bk.from": {
+  "en": "Pick-up",
+  "sv": "Upphämtning",
+  "de": "Abholung"
+ },
+ "bk.to": {
+  "en": "Destination",
+  "sv": "Destination",
+  "de": "Ziel"
+ },
+ "bk.mapHint": {
+  "en": "Choose pick-up and destination",
+  "sv": "Välj upphämtning och destination",
+  "de": "Abholort und Ziel wählen"
+ },
+ "bk.later": {
+  "en": "Schedule",
+  "sv": "Planera",
+  "de": "Planen"
+ },
+ "bk.now": {
+  "en": "As soon as possible",
+  "sv": "Så snart som möjligt",
+  "de": "So bald wie möglich"
+ },
+ "bk.date": {
+  "en": "Date",
+  "sv": "Datum",
+  "de": "Datum"
+ },
+ "bk.time": {
+  "en": "Time",
+  "sv": "Tid",
+  "de": "Uhrzeit"
+ },
+ "bk.pax": {
+  "en": "Passengers",
+  "sv": "Passagerare",
+  "de": "Fahrgäste"
+ },
+ "bk.bags": {
+  "en": "Suitcases",
+  "sv": "Resväskor",
+  "de": "Koffer"
+ },
+ "bk.ref": {
+  "en": "Flight / train number (optional)",
+  "sv": "Flyg-/tågnummer (valfritt)",
+  "de": "Flug-/Zugnummer (optional)"
+ },
+ "bk.child": {
+  "en": "Child seat",
+  "sv": "Barnstol",
+  "de": "Kindersitz"
+ },
+ "bk.skis": {
+  "en": "Skis / sports gear",
+  "sv": "Skidor / sportutrustning",
+  "de": "Ski / Sportausrüstung"
+ },
+ "bk.return": {
+  "en": "Return trip",
+  "sv": "Returresa",
+  "de": "Rückfahrt"
+ },
+ "bk.invoice": {
+  "en": "Company invoice",
+  "sv": "Faktura till företag",
+  "de": "Firmenrechnung"
+ },
+ "bk.name": {
+  "en": "Your name",
+  "sv": "Ditt namn",
+  "de": "Ihr Name"
+ },
+ "bk.phone": {
+  "en": "Mobile number",
+  "sv": "Mobilnummer",
+  "de": "Handynummer"
+ },
+ "bk.note": {
+  "en": "Message to the driver (optional)",
+  "sv": "Meddelande till föraren (valfritt)",
+  "de": "Nachricht an den Fahrer (optional)"
+ },
+ "bk.coupon": {
+  "en": "Coupon code (optional)",
+  "sv": "Rabattkod (valfritt)",
+  "de": "Gutscheincode (optional)"
+ },
+ "bk.apply": {
+  "en": "Apply",
+  "sv": "Använd",
+  "de": "Einlösen"
+ },
+ "bk.back": {
+  "en": "Back",
+  "sv": "Tillbaka",
+  "de": "Zurück"
+ },
+ "bk.next": {
+  "en": "Continue",
+  "sv": "Fortsätt",
+  "de": "Weiter"
+ },
+ "bk.sendWa": {
+  "en": "Book via WhatsApp",
+  "sv": "Boka via WhatsApp",
+  "de": "Per WhatsApp buchen"
+ },
+ "bk.sendMail": {
+  "en": "Send by e-mail",
+  "sv": "Skicka via e-post",
+  "de": "Per E-Mail senden"
+ },
+ "bk.fine": {
+  "en": "Your request opens in WhatsApp or your e-mail app — nothing is stored on this website. We confirm price and pick-up by reply.",
+  "sv": "Din förfrågan öppnas i WhatsApp eller din e-postapp — ingenting sparas på webbplatsen. Vi bekräftar pris och upphämtning i svaret.",
+  "de": "Ihre Anfrage öffnet sich in WhatsApp oder Ihrer E-Mail-App — auf dieser Website wird nichts gespeichert. Preis und Abholung bestätigen wir in unserer Antwort."
+ },
+ "svc.kicker": {
+  "en": "Services",
+  "sv": "Tjänster",
+  "de": "Leistungen"
+ },
+ "svc.title": {
+  "en": "One local taxi for every trip",
+  "sv": "En lokal taxi för alla resor",
+  "de": "Ein lokales Taxi für jede Fahrt"
+ },
+ "svc.air": {
+  "en": "Airport transfers",
+  "sv": "Flygplatstransfer",
+  "de": "Flughafentransfer"
+ },
+ "svc.airP": {
+  "en": "Kiruna Airport (KRN) to your door. Share your flight number and we plan around delays.",
+  "sv": "Från Kiruna flygplats (KRN) till din dörr. Ange flygnumret så planerar vi efter förseningar.",
+  "de": "Vom Flughafen Kiruna (KRN) bis vor Ihre Tür. Mit Ihrer Flugnummer planen wir Verspätungen ein."
+ },
+ "svc.aurora": {
+  "en": "Northern lights tours",
+  "sv": "Norrskensturer",
+  "de": "Nordlicht-Touren"
+ },
+ "svc.auroraP": {
+  "en": "We drive away from the city lights to darker skies — and wait with you in a warm car.",
+  "sv": "Vi kör bort från stadens ljus till mörkare himmel — och väntar med dig i en varm bil.",
+  "de": "Wir fahren weg von den Lichtern der Stadt unter einen dunkleren Himmel — und warten mit Ihnen im warmen Auto."
+ },
+ "kp.now": {
+  "en": "Kp index now",
+  "sv": "Kp-index nu",
+  "de": "Kp-Index jetzt"
+ },
+ "svc.more": {
+  "en": "Read more →",
+  "sv": "Läs mer →",
+  "de": "Mehr erfahren →"
+ },
+ "svc.ice": {
+  "en": "ICEHOTEL & Jukkasjärvi",
+  "sv": "ICEHOTEL & Jukkasjärvi",
+  "de": "ICEHOTEL & Jukkasjärvi"
+ },
+ "svc.iceP": {
+  "en": "Direct from the airport or Kiruna C, day and night.",
+  "sv": "Direkt från flygplatsen eller Kiruna C, dag och natt.",
+  "de": "Direkt vom Flughafen oder Bahnhof Kiruna C, Tag und Nacht."
+ },
+ "svc.train": {
+  "en": "Kiruna C",
+  "sv": "Kiruna C",
+  "de": "Bahnhof Kiruna C"
+ },
+ "svc.trainP": {
+  "en": "We meet the night train — no waiting in the cold.",
+  "sv": "Vi möter nattåget — ingen väntan i kylan.",
+  "de": "Wir erwarten den Nachtzug — kein Warten in der Kälte."
+ },
+ "rev.count": {
+  "en": "32 reviews on Google",
+  "sv": "32 omdömen på Google",
+  "de": "32 Bewertungen auf Google"
+ },
+ "rev.read": {
+  "en": "Read the reviews →",
+  "sv": "Läs omdömena →",
+  "de": "Bewertungen lesen →"
+ },
+ "svc.mine": {
+  "en": "Mine & shift transport",
+  "sv": "Gruv- & skifttransport",
+  "de": "Bergbau- & Schichtfahrten"
+ },
+ "svc.mineP": {
+  "en": "For LKAB and contractors — early mornings included.",
+  "sv": "För LKAB och entreprenörer — även tidiga morgnar.",
+  "de": "Für LKAB und Auftragnehmer — auch früh am Morgen."
+ },
+ "svc.corp": {
+  "en": "Company accounts",
+  "sv": "Företagskonton",
+  "de": "Firmenkunden"
+ },
+ "svc.corpP": {
+  "en": "Agreements and monthly invoicing.",
+  "sv": "Avtal och månadsfaktura.",
+  "de": "Rahmenverträge und Monatsrechnung."
+ },
+ "fleet.title": {
+  "en": "Winter-ready fleet",
+  "sv": "Vinteranpassade bilar",
+  "de": "Wintertaugliche Flotte"
+ },
+ "fleet.sub": {
+  "en": "Minivan for up to 8 and a plug-in hybrid SUV for up to 4.",
+  "sv": "Minibuss för upp till 8 och laddhybrid-SUV för upp till 4.",
+  "de": "Kleinbus für bis zu 8 und Plug-in-Hybrid-SUV für bis zu 4 Personen."
+ },
+ "routes.kicker": {
+  "en": "One tap",
+  "sv": "Ett tryck",
+  "de": "Ein Fingertipp"
+ },
+ "routes.title": {
+  "en": "Popular rides",
+  "sv": "Populära resor",
+  "de": "Beliebte Fahrten"
+ },
+ "routes.sub": {
+  "en": "Tap a route to fill in the booking. Distances and times are approximate.",
+  "sv": "Tryck på en resa för att fylla i bokningen. Avstånd och tider är ungefärliga.",
+  "de": "Tippen Sie auf eine Strecke, um die Buchung auszufüllen. Entfernungen und Zeiten sind ungefähr."
+ },
+ "map.kicker": {
+  "en": "Destinations",
+  "sv": "Resmål",
+  "de": "Ziele"
+ },
+ "map.title": {
+  "en": "Where do you want to go?",
+  "sv": "Vart vill du åka?",
+  "de": "Wohin möchten Sie?"
+ },
+ "map.sub": {
+  "en": "Tap an area on the map or pick a place from the list — we drive to any address.",
+  "sv": "Tryck på ett område på kartan eller välj en plats i listan — vi kör till alla adresser.",
+  "de": "Tippen Sie auf ein Gebiet auf der Karte oder wählen Sie einen Ort aus der Liste — wir fahren jede Adresse an."
+ },
+ "map.note": {
+  "en": "Schematic map — not for navigation.",
+  "sv": "Schematisk karta — inte för navigering.",
+  "de": "Schematische Karte — nicht zur Navigation."
+ },
+ "cat.all": {
+  "en": "All",
+  "sv": "Alla",
+  "de": "Alle"
+ },
+ "cat.transport": {
+  "en": "Airport & train",
+  "sv": "Flyg & tåg",
+  "de": "Flughafen & Bahn"
+ },
+ "cat.hotel": {
+  "en": "Hotels",
+  "sv": "Hotell",
+  "de": "Hotels"
+ },
+ "cat.sight": {
+  "en": "Sights",
+  "sv": "Sevärdheter",
+  "de": "Sehenswürdigkeiten"
+ },
+ "cat.nature": {
+  "en": "Nature & ski",
+  "sv": "Natur & skidor",
+  "de": "Natur & Ski"
+ },
+ "cat.town": {
+  "en": "Towns",
+  "sv": "Orter",
+  "de": "Orte"
+ },
+ "guides.kicker": {
+  "en": "Plan your trip",
+  "sv": "Planera resan",
+  "de": "Reise planen"
+ },
+ "guides.title": {
+  "en": "Taxi guides",
+  "sv": "Taxiguider",
+  "de": "Taxi-Ratgeber"
+ },
+ "guides.sub": {
+  "en": "Distances, travel times and tips for the most popular trips.",
+  "sv": "Avstånd, restider och tips för de populäraste resorna.",
+  "de": "Entfernungen, Fahrzeiten und Tipps für die beliebtesten Fahrten."
+ },
+ "guide.tour": {
+  "en": "Private tour",
+  "sv": "Privat tur",
+  "de": "Private Tour"
+ },
+ "faq.title": {
+  "en": "Good to know",
+  "sv": "Bra att veta",
+  "de": "Gut zu wissen"
+ },
+ "faq.q1": {
+  "en": "How do I know the price?",
+  "sv": "Hur vet jag priset?",
+  "de": "Woher kenne ich den Preis?"
+ },
+ "faq.a1": {
+  "en": "Send a booking request and we reply with the price before the ride. Every taxi also shows its comparison price (jämförpris) on the window, as Swedish law requires.",
+  "sv": "Skicka en bokningsförfrågan så svarar vi med priset före resan. Varje taxi visar också sitt jämförpris på rutan, enligt svensk lag.",
+  "de": "Senden Sie eine Buchungsanfrage — wir antworten vor der Fahrt mit dem Preis. Jedes Taxi zeigt außerdem seinen Vergleichspreis (jämförpris) an der Scheibe, wie es das schwedische Gesetz verlangt."
+ },
+ "faq.q2": {
+  "en": "My flight is delayed — what happens?",
+  "sv": "Mitt flyg är försenat — vad händer?",
+  "de": "Mein Flug hat Verspätung — was nun?"
+ },
+ "faq.a2": {
+  "en": "Add your flight number when you book. We follow arrivals and adjust the pick-up time.",
+  "sv": "Ange flygnumret när du bokar. Vi följer ankomsterna och anpassar upphämtningstiden.",
+  "de": "Geben Sie bei der Buchung Ihre Flugnummer an. Wir verfolgen die Ankünfte und passen die Abholzeit an."
+ },
+ "faq.q3": {
+  "en": "Can you take skis, child seats or a big group?",
+  "sv": "Kan ni ta skidor, barnstol eller en stor grupp?",
+  "de": "Nehmen Sie Ski, Kindersitze oder große Gruppen mit?"
+ },
+ "faq.a3": {
+  "en": "Yes. Tick the options in the booking. Our minivan seats up to 8 passengers with luggage.",
+  "sv": "Ja. Kryssa i alternativen i bokningen. Vår minibuss tar upp till 8 passagerare med bagage.",
+  "de": "Ja. Wählen Sie die Optionen in der Buchung. Unser Kleinbus fasst bis zu 8 Fahrgäste mit Gepäck."
+ },
+ "faq.q4": {
+  "en": "Do you drive outside Kiruna?",
+  "sv": "Kör ni utanför Kiruna?",
+  "de": "Fahren Sie auch außerhalb von Kiruna?"
+ },
+ "faq.a4": {
+  "en": "Yes — Jukkasjärvi, Abisko, Björkliden, Riksgränsen, Nikkaluokta, Gällivare, Narvik and anywhere else in the region. Ask for a fixed price for long trips.",
+  "sv": "Ja — Jukkasjärvi, Abisko, Björkliden, Riksgränsen, Nikkaluokta, Gällivare, Narvik och resten av regionen. Fråga om fast pris för långa resor.",
+  "de": "Ja — Jukkasjärvi, Abisko, Björkliden, Riksgränsen, Nikkaluokta, Gällivare, Narvik und überall sonst in der Region. Fragen Sie nach einem Festpreis für lange Fahrten."
+ },
+ "faq.q5": {
+  "en": "Can my company pay by invoice?",
+  "sv": "Kan mitt företag betala mot faktura?",
+  "de": "Kann meine Firma per Rechnung zahlen?"
+ },
+ "faq.a5": {
+  "en": "Yes. Tick \"Company invoice\" in the booking or e-mail us to set up an agreement.",
+  "sv": "Ja. Kryssa i ”Faktura till företag” i bokningen eller mejla oss för ett avtal.",
+  "de": "Ja. Wählen Sie „Firmenrechnung“ in der Buchung oder schreiben Sie uns für einen Rahmenvertrag."
+ },
+ "faq.q6": {
+  "en": "What happens to my personal data?",
+  "sv": "Vad händer med mina personuppgifter?",
+  "de": "Was passiert mit meinen Daten?"
+ },
+ "faq.a6": {
+  "en": "This website uses no cookies or tracking and does not store your booking. Your request goes directly to us via WhatsApp or e-mail and is only used to carry out your trip.",
+  "sv": "Webbplatsen använder inga cookies eller spårning och sparar inte din bokning. Förfrågan går direkt till oss via WhatsApp eller e-post och används bara för att genomföra resan.",
+  "de": "Diese Website verwendet keine Cookies und kein Tracking und speichert Ihre Buchung nicht. Ihre Anfrage geht per WhatsApp oder E-Mail direkt an uns und wird nur für Ihre Fahrt verwendet."
+ },
+ "contact.title": {
+  "en": "Call us day and night",
+  "sv": "Ring oss dygnet runt",
+  "de": "Rufen Sie uns an — Tag und Nacht"
+ },
+ "contact.sub": {
+  "en": "Fastest way to a taxi: call or send a WhatsApp message.",
+  "sv": "Snabbaste vägen till en taxi: ring eller skicka ett WhatsApp-meddelande.",
+  "de": "Der schnellste Weg zum Taxi: anrufen oder eine WhatsApp-Nachricht senden."
+ },
+ "contact.phone": {
+  "en": "Phone",
+  "sv": "Telefon",
+  "de": "Telefon"
+ },
+ "contact.email": {
+  "en": "E-mail",
+  "sv": "E-post",
+  "de": "E-Mail"
+ },
+ "contact.addr": {
+  "en": "Address",
+  "sv": "Adress",
+  "de": "Adresse"
+ },
+ "contact.open": {
+  "en": "Open 24/7",
+  "sv": "Öppet dygnet runt",
+  "de": "Rund um die Uhr geöffnet"
+ },
+ "footer.privacy": {
+  "en": "No cookies. No tracking.",
+  "sv": "Inga cookies. Ingen spårning.",
+  "de": "Keine Cookies. Kein Tracking."
+ },
+ "cta.call": {
+  "en": "Call",
+  "sv": "Ring",
+  "de": "Anrufen"
+ },
+ "cta.bookShort": {
+  "en": "Book",
+  "sv": "Boka",
+  "de": "Buchen"
+ },
+ "bk.fromPh": {
+  "en": "Kiruna Airport (KRN)",
+  "sv": "Kiruna flygplats (KRN)",
+  "de": "Flughafen Kiruna (KRN)"
+ },
+ "bk.toPh": {
+  "en": "Hotel, address or place",
+  "sv": "Hotell, adress eller plats",
+  "de": "Hotel, Adresse oder Ort"
+ },
+ "guide.from": {
+  "en": "from Kiruna",
+  "sv": "från Kiruna",
+  "de": "ab Kiruna"
+ },
+ "guide.time": {
+  "en": "by car",
+  "sv": "med bil",
+  "de": "mit dem Auto"
+ },
+ "guides.more": {
+  "en": "More taxi guides",
+  "sv": "Fler taxiguider",
+  "de": "Weitere Taxi-Ratgeber"
+ },
+ "js.book": {
+  "en": "Book",
+  "sv": "Boka",
+  "de": "Buchen"
+ },
+ "js.bookHere": {
+  "en": "Go here",
+  "sv": "Boka hit",
+  "de": "Hierher fahren"
+ },
+ "js.approx": {
+  "en": "approx.",
+  "sv": "ca",
+  "de": "ca."
+ },
+ "js.min": {
+  "en": "min",
+  "sv": "min",
+  "de": "Min."
+ },
+ "js.fixed": {
+  "en": "Fixed price",
+  "sv": "Fast pris",
+  "de": "Festpreis"
+ },
+ "js.onRequest": {
+  "en": "Price on booking",
+  "sv": "Pris vid bokning",
+  "de": "Preis bei Buchung"
+ },
+ "js.places": {
+  "en": "places",
+  "sv": "platser",
+  "de": "Orte"
+ },
+ "js.areaShow": {
+  "en": "Showing places in",
+  "sv": "Visar platser i",
+  "de": "Orte in"
+ },
+ "js.areaAll": {
+  "en": "Show all",
+  "sv": "Visa alla",
+  "de": "Alle zeigen"
+ },
+ "js.theme.auto": {
+  "en": "Theme: auto",
+  "sv": "Tema: automatiskt",
+  "de": "Design: automatisch"
+ },
+ "js.theme.light": {
+  "en": "Theme: light",
+  "sv": "Tema: ljust",
+  "de": "Design: hell"
+ },
+ "js.theme.dark": {
+  "en": "Theme: dark",
+  "sv": "Tema: mörkt",
+  "de": "Design: dunkel"
+ },
+ "js.toast": {
+  "en": "Opening WhatsApp… Nothing happened? Call +46 73 672 65 63.",
+  "sv": "WhatsApp öppnas… Inget hände? Ring +46 73 672 65 63.",
+  "de": "WhatsApp wird geöffnet… Nichts passiert? Rufen Sie +46 73 672 65 63 an."
+ },
+ "js.toastMail": {
+  "en": "Opening your e-mail app… Nothing happened? Call +46 73 672 65 63.",
+  "sv": "Din e-postapp öppnas… Inget hände? Ring +46 73 672 65 63.",
+  "de": "Ihre E-Mail-App wird geöffnet… Nichts passiert? Rufen Sie +46 73 672 65 63 an."
+ },
+ "js.err.route": {
+  "en": "Please enter pick-up and destination.",
+  "sv": "Fyll i upphämtning och destination.",
+  "de": "Bitte Abholort und Ziel angeben."
+ },
+ "js.err.when": {
+  "en": "Please choose a date and time.",
+  "sv": "Välj datum och tid.",
+  "de": "Bitte Datum und Uhrzeit wählen."
+ },
+ "js.err.past": {
+  "en": "That time has passed — choose a later time or \"As soon as possible\".",
+  "sv": "Tiden har redan passerat — välj en senare tid eller ”Så snart som möjligt”.",
+  "de": "Diese Zeit ist vorbei — wählen Sie eine spätere Zeit oder „So bald wie möglich“."
+ },
+ "js.err.name": {
+  "en": "Please enter your name.",
+  "sv": "Fyll i ditt namn.",
+  "de": "Bitte Ihren Namen angeben."
+ },
+ "js.err.phone": {
+  "en": "Please enter a valid mobile number.",
+  "sv": "Fyll i ett giltigt mobilnummer.",
+  "de": "Bitte eine gültige Handynummer angeben."
+ },
+ "js.kp.low": {
+  "en": "Possible on a clear night",
+  "sv": "Möjligt en klar natt",
+  "de": "Möglich in klarer Nacht"
+ },
+ "js.kp.mid": {
+  "en": "Good chances",
+  "sv": "Goda chanser",
+  "de": "Gute Chancen"
+ },
+ "js.kp.high": {
+  "en": "Excellent chances!",
+  "sv": "Utmärkta chanser!",
+  "de": "Ausgezeichnete Chancen!"
+ },
+ "js.msg.title": {
+  "en": "New taxi booking",
+  "sv": "Ny taxibokning",
+  "de": "Neue Taxibuchung"
+ },
+ "js.msg.from": {
+  "en": "From",
+  "sv": "Från",
+  "de": "Von"
+ },
+ "js.msg.to": {
+  "en": "To",
+  "sv": "Till",
+  "de": "Nach"
+ },
+ "js.msg.when": {
+  "en": "When",
+  "sv": "När",
+  "de": "Wann"
+ },
+ "js.msg.now": {
+  "en": "As soon as possible",
+  "sv": "Så snart som möjligt",
+  "de": "So bald wie möglich"
+ },
+ "js.msg.pax": {
+  "en": "Passengers",
+  "sv": "Passagerare",
+  "de": "Fahrgäste"
+ },
+ "js.msg.bags": {
+  "en": "Suitcases",
+  "sv": "Resväskor",
+  "de": "Koffer"
+ },
+ "js.msg.ref": {
+  "en": "Flight/train",
+  "sv": "Flyg/tåg",
+  "de": "Flug/Zug"
+ },
+ "js.msg.extras": {
+  "en": "Extras",
+  "sv": "Tillval",
+  "de": "Extras"
+ },
+ "js.msg.note": {
+  "en": "Message",
+  "sv": "Meddelande",
+  "de": "Nachricht"
+ },
+ "js.msg.name": {
+  "en": "Name",
+  "sv": "Namn",
+  "de": "Name"
+ },
+ "js.msg.phone": {
+  "en": "Phone",
+  "sv": "Telefon",
+  "de": "Telefon"
+ },
+ "js.extra.child-seat": {
+  "en": "Child seat",
+  "sv": "Barnstol",
+  "de": "Kindersitz"
+ },
+ "js.extra.skis": {
+  "en": "Skis/sports gear",
+  "sv": "Skidor/sportutrustning",
+  "de": "Ski/Sportausrüstung"
+ },
+ "js.extra.return": {
+  "en": "Return trip",
+  "sv": "Returresa",
+  "de": "Rückfahrt"
+ },
+ "js.extra.invoice": {
+  "en": "Company invoice",
+  "sv": "Företagsfaktura",
+  "de": "Firmenrechnung"
+ },
+ "bk.fineSaved": {
+  "en": "Your request is sent to us and opens in WhatsApp or your e-mail app. We keep it for up to {days} days to handle your trip. We confirm price and pick-up by reply.",
+  "sv": "Din förfrågan skickas till oss och öppnas i WhatsApp eller din e-postapp. Vi sparar den i högst {days} dagar för att hantera resan. Vi bekräftar pris och upphämtning i svaret.",
+  "de": "Ihre Anfrage wird an uns gesendet und in WhatsApp oder Ihrer E-Mail-App geöffnet. Wir speichern sie höchstens {days} Tage, um die Fahrt zu bearbeiten. Preis und Abholung bestätigen wir in der Antwort."
+ },
+ "js.coupon.ok": {
+  "en": "Code {code}: {off} off",
+  "sv": "Kod {code}: {off} rabatt",
+  "de": "Code {code}: {off} Rabatt"
+ },
+ "js.coupon.invalid": {
+  "en": "This code is not valid.",
+  "sv": "Koden är inte giltig.",
+  "de": "Dieser Code ist nicht gültig."
+ },
+ "js.coupon.expired": {
+  "en": "This code has expired.",
+  "sv": "Koden har gått ut.",
+  "de": "Dieser Code ist abgelaufen."
+ },
+ "js.coupon.used": {
+  "en": "This code has already been used.",
+  "sv": "Koden har redan använts.",
+  "de": "Dieser Code wurde bereits eingelöst."
+ },
+ "js.coupon.minimum": {
+  "en": "This code applies from {min} kr.",
+  "sv": "Koden gäller från {min} kr.",
+  "de": "Dieser Code gilt ab {min} kr."
+ },
+ "js.coupon.error": {
+  "en": "Couldn't check the code right now. Please try again.",
+  "sv": "Kunde inte kontrollera koden just nu. Försök igen.",
+  "de": "Der Code konnte gerade nicht geprüft werden. Bitte erneut versuchen."
+ },
+ "js.msg.coupon": {
+  "en": "Coupon",
+  "sv": "Rabattkod",
+  "de": "Gutschein"
+ },
+ "js.msg.price": {
+  "en": "Price",
+  "sv": "Pris",
+  "de": "Preis"
+ },
+ "js.with": {
+  "en": "with",
+  "sv": "med",
+  "de": "mit"
+ }
+}

@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, master, "claude/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: PHP syntax
+        run: find api app admin tests -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: JavaScript syntax
+        run: for f in js/*.js admin/*.js sw.js; do node --check "$f"; done
+
+      - name: Generated pages are up to date
+        run: |
+          node scripts/build.mjs
+          git diff --exit-code || (echo "Run node scripts/build.mjs and commit the result." && exit 1)
+
+      - name: Unit tests
+        run: php tests/unit.php
+
+      - name: End-to-end tests
+        run: bash tests/e2e.sh

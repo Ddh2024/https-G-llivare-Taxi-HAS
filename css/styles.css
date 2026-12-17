@@ -568,3 +568,17 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .map__route { stroke-dashoffset: 0; }
 }
+
+/* ---------- dashboard-driven pieces: announcement banner, coupon field ---------- */
+.banner {
+  position: fixed; inset: 0 0 auto; z-index: 60; padding: .55rem 1rem; text-align: center; font-weight: 700; font-size: .92rem;
+  background: linear-gradient(90deg, #0b3b34, #0f4f5e); color: #e8fff7;
+}
+body.has-banner { padding-top: var(--banner-h, 0px); }
+body.has-banner .nav { top: var(--banner-h, 0px); }
+.banner--warn { background: linear-gradient(180deg, var(--gold-2), var(--gold)); color: var(--ink-on-gold); }
+.coupon__row { display: flex; gap: .5rem; }
+.coupon__row input { flex: 1; text-transform: uppercase; letter-spacing: .06em; }
+.coupon__msg { margin: .35rem 0 0; font-size: .9rem; min-height: 1.2em; }
+.coupon__msg.is-ok { color: var(--aurora-2, #36c6e0); font-weight: 700; }
+.coupon__msg.is-bad { color: var(--danger, #c62828); }

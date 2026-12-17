@@ -1,6 +1,7 @@
 // Generates index.html, the destination landing pages under taxi/ and sitemap.xml.
 // Run: node scripts/build.mjs   (no dependencies)
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, mkdirSync, readFileSync } from "node:fs";
+import vm from "node:vm";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -10,7 +11,7 @@ const PHONE = "+46736726563";
 const PHONE_TXT = "+46 73 672 65 63";
 const WA = "https://wa.me/46736726563";
 const EMAIL = "booking@aurorataxi.se";
-const VERSION = "2027.1";
+const VERSION = "2027.2";
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -175,6 +176,7 @@ function header(r, home) {
   const h = home ? "" : `${r}`;
   return `
   <a class="skip" href="#booking" data-i18n="skip">Skip to booking</a>
+  <div class="banner" id="banner" role="status" hidden></div>
   <header class="nav" id="top">
     <div class="wrap nav__inner">
       <a class="brand" href="${r}" aria-label="Aurora Taxi Kiruna – home">
@@ -290,6 +292,11 @@ function bookingForm({ to = "", from = "" } = {}) {
             <div class="field">
               <label for="note" data-i18n="bk.note">Message to the driver (optional)</label>
               <textarea id="note" name="note" rows="2" maxlength="400"></textarea>
+            </div>
+            <div class="field coupon" id="couponRow" hidden>
+              <label for="coupon" data-i18n="bk.coupon">Coupon code (optional)</label>
+              <div class="coupon__row"><input id="coupon" name="coupon" maxlength="32" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="btn btn--ghost" id="applyCoupon" data-i18n="bk.apply">Apply</button></div>
+              <p class="coupon__msg" id="couponMsg" aria-live="polite"></p>
             </div>
             <dl class="summary" id="summary"></dl>
           </fieldset>
@@ -633,3 +640,27 @@ out("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map((u) => `  <url><loc>${u}</loc><changefreq>monthly</changefreq></url>`).join("\n")}
 </urlset>
 `);
+
+// ---------------------------------------------------------------- admin dashboard defaults
+// The dashboard (admin/) lists every data-i18n text with its EN/SV/DE original,
+// and the places that fixed prices can use. Both are read from the files above.
+const sandbox = { window: {} };
+vm.createContext(sandbox);
+for (const f of ["js/places.js", "js/i18n.js"]) vm.runInContext(readFileSync(join(ROOT, f), "utf8"), sandbox, { filename: f });
+const { AURORA_PLACES, AURORA_I18N } = sandbox.window;
+
+const decode = (s) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+const texts = {};
+const addText = (key, en) => {
+  if (texts[key]) return;
+  texts[key] = { en, sv: AURORA_I18N.sv?.[key] ?? "", de: AURORA_I18N.de?.[key] ?? "" };
+};
+for (const html of [homePage(), ...GUIDES.map(guidePage)]) {
+  for (const m of html.matchAll(/data-i18n="([^"]+)"[^>]*>([^<]*)</g)) addText(m[1], decode(m[2]).trim());
+  for (const m of html.matchAll(/data-i18n-ph="([^"]+)"[^>]*?placeholder="([^"]*)"|placeholder="([^"]*)"[^>]*?data-i18n-ph="([^"]+)"/g)) {
+    addText(m[1] || m[4], decode(m[2] ?? m[3]));
+  }
+}
+Object.entries(AURORA_I18N.en).forEach(([k, v]) => addText(k, v));
+out("app/defaults/texts.json", JSON.stringify(texts, null, 1) + "\n");
+out("app/defaults/places.json", JSON.stringify(AURORA_PLACES.map(({ id, name, area }) => ({ id, name, area })), null, 1) + "\n");
