@@ -8,6 +8,7 @@ declare(strict_types=1);
 
 const AURORA_ROOT = __DIR__ . '/../..';
 const LANGS = ['en', 'sv', 'de'];
+const BUSINESS_TZ = 'Europe/Stockholm'; // coupon dates and "today" follow local time in Kiruna
 
 function data_dir(): string
 {
@@ -16,8 +17,12 @@ function data_dir(): string
     $env = getenv('AURORA_DATA_DIR');
     $outside = dirname((string)realpath(AURORA_ROOT)) . '/aurora-taxi-data';
     foreach ($env ? [$env] : [$outside, __DIR__ . '/../data'] as $d) {
-        if (is_dir($d) || @mkdir($d, 0700, true)) {
-            if (is_writable($d)) return $dir = rtrim($d, '/');
+        if ((is_dir($d) || @mkdir($d, 0700, true)) && is_writable($d)) {
+            $d = rtrim($d, '/');
+            // Belt and braces: if the folder ever ends up inside a web root, the web server still refuses it.
+            if (!is_file("$d/.htaccess")) @file_put_contents("$d/.htaccess", "Require all denied\n");
+            if (!is_file("$d/index.html")) @file_put_contents("$d/index.html", '');
+            return $dir = $d;
         }
     }
     throw new RuntimeException('No writable data folder');
@@ -100,6 +105,11 @@ function h(mixed $s): string
 function now_iso(): string
 {
     return gmdate('Y-m-d\TH:i:s\Z');
+}
+
+function local_today(): string
+{
+    return (new DateTimeImmutable('now', new DateTimeZone(BUSINESS_TZ)))->format('Y-m-d');
 }
 
 function new_id(): string
@@ -205,7 +215,7 @@ function coupon_check(string $code, ?float $price = null): array
     foreach (coupons() as $c) {
         if (strcasecmp($c['code'], $code) !== 0) continue;
         if (empty($c['active'])) return [null, 'invalid'];
-        $today = gmdate('Y-m-d');
+        $today = local_today();
         if (!empty($c['validFrom']) && $today < $c['validFrom']) return [null, 'invalid'];
         if (!empty($c['validTo']) && $today > $c['validTo']) return [null, 'expired'];
         if (!empty($c['maxUses']) && ($c['uses'] ?? 0) >= $c['maxUses']) return [null, 'used'];
@@ -230,6 +240,8 @@ function purge_old_bookings(): void
 {
     $days = max(1, (int)settings()['retentionDays']);
     $cut = gmdate('Y-m-d\TH:i:s\Z', time() - $days * 86400);
+    $all = store_read('bookings.json');
+    if (!$all || min(array_column($all, 'created')) >= $cut) return; // nothing to delete, skip the write
     store_update('bookings.json', fn(array $all) => array_values(array_filter($all, fn($b) => ($b['created'] ?? '') >= $cut)));
 }
 

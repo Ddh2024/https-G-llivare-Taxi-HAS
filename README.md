@@ -54,6 +54,10 @@ Needs PHP 8.1 or newer (Hostinger, any Apache/LiteSpeed host with PHP). No datab
 
 **Privacy:** while "Save booking requests" is on, names and phone numbers are stored for the retention period, and the booking form says so in all three languages. Mention it in your privacy policy too.
 
+**Code layout:** `admin/index.php` is the front controller (security headers, session, login gate, CSRF check, permission check). `app/admin/gate.php` handles first-run setup, login, 2FA and logout; `app/admin/pages/*.php` holds one file per screen; `app/admin/helpers.php` the layout and shared view pieces; `app/lib/core.php` storage, validation and coupons; `app/lib/auth.php` accounts, sessions, TOTP and the activity log. Public endpoints are in `api/`. JSON files are written atomically (temp file + rename under an exclusive lock).
+
+**Tests:** `php tests/unit.php` (storage, coupons, TOTP against the RFC 6238 vectors, passwords, retention) and `bash tests/e2e.sh` (setup, CSRF, prices, coupons, bookings, escaping, texts, roles, 2FA, lockout against PHP's built-in server). GitHub Actions runs both, plus syntax checks and a check that the generated pages are up to date.
+
 **Text list:** `node scripts/build.mjs` also writes `app/defaults/texts.json` and `app/defaults/places.json`, which the dashboard reads. Rebuild after adding texts or places.
 
 ## Security

@@ -26,6 +26,7 @@ function session_boot(): void
     session_name($secure ? '__Host-aurora_admin' : 'aurora_admin');
     session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => $secure, 'httponly' => true, 'samesite' => 'Strict']);
     ini_set('session.use_strict_mode', '1');
+    ini_set('session.gc_maxlifetime', (string)(IDLE_TIMEOUT + 300)); // the default 24 min would end sessions early
     ini_set('session.use_only_cookies', '1');
     session_start();
 }
@@ -72,7 +73,9 @@ function audit(string $action, string $detail = ''): void
         'action' => $action,
         'detail' => mb_substr($detail, 0, 300),
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-    file_put_contents(data_path('audit.jsonl'), $line . "\n", FILE_APPEND | LOCK_EX);
+    $path = data_path('audit.jsonl');
+    if (is_file($path) && filesize($path) > 2_000_000) @rename($path, $path . '.1'); // keep about two files' worth
+    file_put_contents($path, $line . "\n", FILE_APPEND | LOCK_EX);
 }
 
 function audit_tail(int $n = 200): array
