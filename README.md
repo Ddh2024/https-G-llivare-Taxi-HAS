@@ -1,6 +1,6 @@
 # Aurora Taxi Kiruna – website
 
-A fast static website: HTML, CSS and plain JavaScript, with no framework, no database and no cookies. It can be hosted on Netlify, Cloudflare Pages, GitHub Pages or any Apache or Nginx server.
+A fast website: HTML, CSS and plain JavaScript, with no framework and no cookies for visitors. On PHP hosting (for example Hostinger) it also has an **admin dashboard** at `/admin/` for prices, coupons, text and booking requests. Without PHP (Netlify, Cloudflare Pages, GitHub Pages) the site still works as a static site and uses `js/config.js`.
 
 ## What's on the site
 - **3-step booking wizard** (Route → Time → Contact). Step 1 has a live route map that zooms to fit the trip, an approximate distance and time, and quick-pick buttons for KRN, Kiruna C, ICEHOTEL, Kiruna and Abisko. The finished request goes to you through **WhatsApp** or **e-mail**, and the site stores nothing.
@@ -18,7 +18,7 @@ The HTML pages are **generated**. Don't edit `index.html` or `taxi/*/index.html`
 | What | Where |
 |---|---|
 | Page layout, texts, landing-page content (EN/SV/DE) | `scripts/build.mjs`, then run `node scripts/build.mjs` |
-| Phone, WhatsApp, e-mail, fixed prices | `js/config.js` |
+| Phone, WhatsApp, e-mail, fixed prices | Dashboard (`/admin/`) on PHP hosting, otherwise `js/config.js` |
 | Places, map areas, road distances, popular routes | `js/places.js` |
 | Swedish and German interface text | `js/i18n.js` |
 | Design | `css/styles.css` |
@@ -29,10 +29,37 @@ The HTML pages are **generated**. Don't edit `index.html` or `taxi/*/index.html`
 
 **Releasing changes:** after changing any CSS or JS, bump `VERSION` in **both** `scripts/build.mjs` and `sw.js`, then rebuild. Browsers cache CSS and JS for a year, so a new version number is what makes visitors download the update.
 
+## Admin dashboard (`/admin/`)
+Needs PHP 8.1 or newer (Hostinger, any Apache/LiteSpeed host with PHP). No database and no Composer: data is stored as JSON files.
+
+| Page | What you can do |
+|---|---|
+| Overview | New and today's requests, active prices and coupons, 2FA warning |
+| Bookings | Every request sent from the booking form: confirm, mark done, cancel, add an internal note, delete, download CSV. Auto-deleted after the retention period (default 90 days) |
+| Prices | Add, change, hide or remove **fixed prices** between any two places (both directions). Optional **tariff** (start fee + per km + minimum) shown as "approx." for other routes |
+| Coupons | Percent or fixed SEK off, minimum price, start/end date, max uses, on/off, use counter. Customers enter the code in step 3 of the booking form; the discount shows in the price and in the WhatsApp/e-mail message |
+| Site text & banner | Edit every heading, button and label in EN/SV/DE (search, "only changed", reset to original). Announcement banner on top of every page |
+| Business settings | Phone, WhatsApp, e-mail, address shown on the site; coupon field on/off; save booking requests on/off; retention days |
+| Users | Superadmin only. Roles: **Superadmin** (everything), **Admin** (everything except users and the log), **Editor** (text and banner only). Disable, reset password, reset 2FA. The last superadmin can't be removed |
+| Activity log | Superadmin only. Logins, failed logins and every change, with IP |
+| My account & 2FA | Change password, turn on two-factor login (any authenticator app) |
+
+**First start:** open `/admin/`. It asks for a one-time setup code, which it writes to `aurora-taxi-data/setup-token.txt` next to the website folder (on Hostinger: `domains/<domain>/aurora-taxi-data/`). Open that file in File Manager, copy the code, create the superadmin, then turn on 2FA under *My account*. The code file is deleted after setup.
+
+**Where data lives:** `aurora-taxi-data/` next to the web root, outside public access. If that folder can't be created it falls back to `app/data/`, which `.htaccess` blocks. Set the `AURORA_DATA_DIR` environment variable to choose another folder. Back up this folder; it holds the accounts, prices, coupons, texts and requests.
+
+**How the site uses it:** `js/main.js` loads `api/public.php` (prices, tariff, texts, banner, contact details) and, when it exists, the dashboard values replace `js/config.js`. The coupon field and saving of requests appear only when the API answers, so the static version is unaffected. After the dashboard is in use, set prices there, not in `config.js`.
+
+**Security:** Argon2id password hashes, 12+ character passwords, optional TOTP 2FA, lockout after 5 failed logins for 15 minutes, session cookies `HttpOnly` + `SameSite=Strict` (+ `__Host-`/`Secure` on HTTPS), 30-minute idle and 12-hour absolute session timeout, CSRF tokens on every form, password change logs out other devices, all output escaped, strict CSP without inline script, rate limits on the coupon and booking endpoints, same-origin check on API posts, CSV export protected against formula injection.
+
+**Privacy:** while "Save booking requests" is on, names and phone numbers are stored for the retention period, and the booking form says so in all three languages. Mention it in your privacy policy too.
+
+**Text list:** `node scripts/build.mjs` also writes `app/defaults/texts.json` and `app/defaults/places.json`, which the dashboard reads. Rebuild after adding texts or places.
+
 ## Security
 - A strict **Content-Security-Policy** with no inline JavaScript, no `eval` and no third-party scripts. The only external request goes to NOAA, which you can switch off with `auroraWidget: false`.
 - HSTS, `X-Frame-Options: DENY`, `nosniff`, Referrer-Policy, Permissions-Policy and COOP. These are set in `_headers` (Netlify/Cloudflare) and `.htaccess` (Apache); for Nginx, copy them into `add_header … always;` lines.
-- **No backend and no personal data stored**, so there's no database to leak. With no cookies or trackers, the site needs no cookie banner.
+- Visitors get no cookies or trackers, so the site needs no cookie banner. The only cookie is the admin login session. Booking requests are stored only if "Save booking requests" is on in the dashboard.
 - Booking input is cleaned and length-limited, with a hidden honeypot field and timing checks against bots.
 - All dynamic text, the map included, is written with `textContent` and never `innerHTML`.
 - The service worker caches only same-origin GET requests.

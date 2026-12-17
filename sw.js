@@ -1,6 +1,6 @@
 // Offline support: pages are network-first (fresh content), static assets are stale-while-revalidate.
 // Bump VERSION together with VERSION in scripts/build.mjs on every release.
-const VERSION = "2027.1";
+const VERSION = "2027.2";
 const CACHE = `aurora-${VERSION}`;
 const CORE = [
   "./",
@@ -29,6 +29,8 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== "GET" || url.origin !== self.location.origin) return;
+  // Never cache the dashboard or its API: prices, coupons and texts must always be fresh.
+  if (/\/(api|admin)\//.test(url.pathname)) return;
 
   if (req.mode === "navigate") {
     e.respondWith(

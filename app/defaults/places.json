@@ -1,0 +1,142 @@
+[
+ {
+  "id": "krn",
+  "name": "Kiruna Airport (KRN)",
+  "area": "kiruna"
+ },
+ {
+  "id": "kiruna-c",
+  "name": "Kiruna C – train station",
+  "area": "kiruna"
+ },
+ {
+  "id": "kiruna-centre",
+  "name": "Kiruna city centre (Stadshuset)",
+  "area": "kiruna"
+ },
+ {
+  "id": "kiruna-hospital",
+  "name": "Kiruna Hospital",
+  "area": "kiruna"
+ },
+ {
+  "id": "icehotel",
+  "name": "ICEHOTEL",
+  "area": "jukkasjarvi"
+ },
+ {
+  "id": "camp-ripan",
+  "name": "Camp Ripan",
+  "area": "kiruna"
+ },
+ {
+  "id": "scandic-ferrum",
+  "name": "Scandic Ferrum",
+  "area": "kiruna"
+ },
+ {
+  "id": "nutti",
+  "name": "Nutti Sámi Siida",
+  "area": "jukkasjarvi"
+ },
+ {
+  "id": "stf-abisko",
+  "name": "STF Abisko Turiststation",
+  "area": "abisko"
+ },
+ {
+  "id": "abisko-mountain-lodge",
+  "name": "Abisko Mountain Lodge",
+  "area": "abisko"
+ },
+ {
+  "id": "bjorkliden",
+  "name": "Hotell Fjället Björkliden",
+  "area": "bjorkliden"
+ },
+ {
+  "id": "riksgransen",
+  "name": "Riksgränsen ski resort & hotel",
+  "area": "riksgransen"
+ },
+ {
+  "id": "aurora-sky-station",
+  "name": "Aurora Sky Station (Nuolja)",
+  "area": "abisko"
+ },
+ {
+  "id": "jukkasjarvi-church",
+  "name": "Jukkasjärvi Church",
+  "area": "jukkasjarvi"
+ },
+ {
+  "id": "kiruna-church",
+  "name": "Kiruna Church",
+  "area": "kiruna"
+ },
+ {
+  "id": "lkab-visitor",
+  "name": "LKAB Visitor Centre / mine tours",
+  "area": "kiruna"
+ },
+ {
+  "id": "esrange",
+  "name": "Esrange Space Center",
+  "area": "esrange"
+ },
+ {
+  "id": "luossabacken",
+  "name": "Luossabacken ski slope",
+  "area": "kiruna"
+ },
+ {
+  "id": "abisko-np",
+  "name": "Abisko National Park",
+  "area": "abisko"
+ },
+ {
+  "id": "nikkaluokta",
+  "name": "Nikkaluokta (Kebnekaise trailhead)",
+  "area": "nikkaluokta"
+ },
+ {
+  "id": "kurravaara",
+  "name": "Kurravaara",
+  "area": "kurravaara"
+ },
+ {
+  "id": "tornetrask",
+  "name": "Lake Torneträsk",
+  "area": "abisko"
+ },
+ {
+  "id": "jukkasjarvi",
+  "name": "Jukkasjärvi village",
+  "area": "jukkasjarvi"
+ },
+ {
+  "id": "svappavaara",
+  "name": "Svappavaara",
+  "area": "svappavaara"
+ },
+ {
+  "id": "vittangi",
+  "name": "Vittangi",
+  "area": "vittangi"
+ },
+ {
+  "id": "gallivare",
+  "name": "Gällivare",
+  "area": "gallivare"
+ },
+ {
+  "id": "narvik",
+  "name": "Narvik (Norway)",
+  "area": "narvik"
+ },
+ {
+  "id": "lulea",
+  "name": "Luleå",
+  "area": "lulea"
+ }
+]
